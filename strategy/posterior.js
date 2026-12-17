@@ -1,5 +1,4 @@
 // Estimate the drift posterior from the observed prefix, including a conditional stress HMM.
-
 const { abs, exp, log, max, min, sqrt } = Math;
 const PRIOR_GRID = [[0, 0.30], [3, 0.35], [6, 0.25], [10, 0.10]];
 

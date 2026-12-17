@@ -101,7 +101,7 @@ function impliedReturns(book, { beta, market, idio, shared }) {
 /** `observe` takes every closed hour, `decide` returns the target weights, or null before the warm-up is over. */
 export function createJointBook() {
   const vol = createVolatility(), variance = new Float64Array(M);
-  let held = new Float64Array(M), elapsed = -1, stressed = 0, lastPStress = 0;
+  let held = new Float64Array(M), elapsed = -1, stressed = 0;
 
   function target(costs, reference) {
     vol.fit();
@@ -118,7 +118,6 @@ export function createJointBook() {
   return {
     // seen: hour of the day, log returns r, whether the bars are whole, and the common switch of the pools' depth
     observe(hour, logClose, { r, ok, edge, hour: hourOfDay }, pStress = 0, regimeSnap = null, uncertain = false) {
-      lastPStress = pStress;
       for (let i = 0; i < M; i++) {
         const { o, h, l } = hour.bars[SYMBOLS[i]];
         variance[i] = barVariance(Math.log(o), Math.log(h), Math.log(l), logClose[i], logClose[i] - r[i]);

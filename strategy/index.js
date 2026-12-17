@@ -109,9 +109,7 @@ function createBaselineSleeve() {
   let momInit = false;
   let lastMomReb = -1e15;
   let anchorQp = new Array(M).fill(0);
-  let anchorWork = new Array(M).fill(0);
   let primQp = new Array(M).fill(0);
-  let primWork = new Array(M).fill(0);
   let qpReady = false;
 
   return {
@@ -146,7 +144,6 @@ function createBaselineSleeve() {
         const aMu = anchorAlpha(anchor);
         const aCov = baseStressCovariance(anchor, drift.symDepthDev, drift.mktDepthDev);
         const nextA = solveL1QPExact(aMu, aCov, costs, anchorQp, ANCHOR_GAMMA / anchorConfidence(anchor), cm, QP_CAP, 0, 0);
-        anchorWork = anchorQp;
         anchorQp = nextA;
 
         const conf = driftConfidence(drift);
@@ -155,7 +152,6 @@ function createBaselineSleeve() {
         const l2Enter = qpReady ? DAILY_L2 : INIT_L2;
         const l2Exit = qpReady ? DAILY_L2 * L2_EXIT_MULT : INIT_L2;
         const nextP = solveL1QPExact(pMu, pCov, costs, primQp, PRIM_GAMMA / conf, cm, QP_CAP, l2Enter, l2Exit);
-        primWork = primQp;
         primQp = nextP;
         qpReady = true;
         changed = true;
